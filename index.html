@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>浏览器编辑能力规划 v3</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+  :root {
+    --qb-blue: #0052D9;
+    --qb-blue-light: #EAF2FF;
+    --qb-yellow: #FFD666;
+    --qb-bg: #FFFFFF;
+    --qb-text: #1A1A1A;
+    --qb-text-2: #666666;
+    --qb-border: #E5E5E5;
+    --qb-code-bg: #F5F7FA;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--qb-text);
+    background: var(--qb-bg);
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 32px 80px;
+  }
+  h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--qb-blue);
+    border-bottom: 3px solid var(--qb-blue);
+    padding-bottom: 12px;
+    margin-bottom: 8px;
+  }
+  .subtitle {
+    font-size: 14px;
+    color: var(--qb-text-2);
+    margin-bottom: 32px;
+  }
+  hr { border: none; border-top: 1px solid var(--qb-border); margin: 32px 0; }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--qb-blue);
+    margin: 40px 0 16px;
+    padding: 8px 0 8px 12px;
+    border-left: 4px solid var(--qb-blue);
+    background: var(--qb-blue-light);
+  }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--qb-text);
+    margin: 24px 0 12px;
+  }
+  p { margin: 12px 0; }
+  ul, ol { padding-left: 24px; margin: 8px 0; }
+  li { margin: 6px 0; }
+  strong { color: var(--qb-blue); font-weight: 600; }
+  blockquote {
+    border-left: 3px solid var(--qb-yellow);
+    background: #FFFBE6;
+    padding: 12px 16px;
+    margin: 16px 0;
+    border-radius: 0 8px 8px 0;
+    font-size: 15px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  th {
+    background: var(--qb-blue);
+    color: #fff;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+  }
+  td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--qb-border);
+  }
+  tr:nth-child(even) td { background: var(--qb-blue-light); }
+  .mermaid-wrap {
+    background: var(--qb-blue-light);
+    border-radius: 12px;
+    padding: 24px;
+    margin: 20px 0;
+    display: flex;
+    justify-content: center;
+  }
+  .mermaid-wrap svg { max-width: 100%; height: auto; }
+  .section-num { color: var(--qb-blue); font-weight: 700; }
+  code {
+    background: var(--qb-code-bg);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 14px;
+    color: var(--qb-blue);
+  }
+  .tag {
+    display: inline-block;
+    background: var(--qb-blue-light);
+    color: var(--qb-blue);
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    margin: 2px 4px 2px 0;
+  }
+  .highlight { color: var(--qb-yellow); font-weight: 700; background: var(--qb-blue); padding: 0 6px; border-radius: 4px; color: #fff; }
+</style>
+</head>
+<body>
+
+<h1>浏览器编辑能力规划 v3</h1>
+<p class="subtitle">创建于 2026-05-13 · 本稿采纳"指哪打哪"为终极形态判断</p>
+
+<hr>
+
+<h2><span class="section-num">一、</span>为什么做</h2>
+
+<h3>产业判断：浏览器进入"指哪打哪"时代</h3>
+
+<p>AI 不再以独立 App 形态存在，而是嵌入操作系统、嵌入浏览器、嵌入用户每一次点击。Google Gemini Intelligence 已经把 Android 改造成 AI 的肉身——每个屏幕元素都是 AI 的入口，Magic Pointer 把鼠标变成自然语言通道。<strong>用户指哪 AI 就在哪、用户说啥 AI 就做啥</strong>。</p>
+
+<p>浏览器作为离用户内容最近的载体，是这场变革的主战场。Chrome 已在路上。QB 的对位形态归结为四个字：<strong>指哪打哪</strong>。</p>
+
+<ul>
+<li>看到的任何东西——文字、图片、表格、整页 HTML——都能被指</li>
+<li>指了就能说一句话</li>
+<li>说了 AI 就做</li>
+</ul>
+
+<p>这不是补一个功能，是浏览器形态的重新定义。</p>
+
+<h3>用户痛点</h3>
+
+<p>AI 助手在对话框里，用户内容在网页上——两边不通。</p>
+
+<ul>
+<li>想改网页里一句话，要复制到对话框、改完粘回去</li>
+<li>想把一张图换风格，没入口</li>
+<li>想把一段长文润色，要复制粘贴往返</li>
+<li>想在网页上"指着说"，没办法</li>
+</ul>
+
+<p>AI 能力被关在助手里。用户的视线已经在内容上，AI 不在内容旁。</p>
+
+<hr>
+
+<h2><span class="section-num">二、</span>终极形态</h2>
+
+<h3>前台一句话</h3>
+<p>用户选中任何元素 + 说一句话 + 拿到结果。</p>
+
+<h3>后台一张图</h3>
+
+<div class="mermaid-wrap">
+<div class="mermaid">
+flowchart TD
+    A["<b>选中</b><br/>文字/图片/段落/表格/视频/整页"] --> B["<b>抽取识别</b><br/>结构化选中物"]
+    B --> C["<b>输入框出现</b><br/>悬浮在选中物附近"]
+    C --> D["<b>用户说话</b><br/>自然语言 / 快捷按钮"]
+    D --> E{"<b>AI 意图分流引擎</b>"}
+
+    E -->|"改成 X / 删掉"| F["<b>副本通道</b><br/>改/删网页内容"]
+    E -->|"润色/总结/翻译"| G["<b>对话通道</b><br/>拿内容做对话"]
+    E -->|"生成图片"| H["<b>生图通道</b><br/>生图/改图"]
+    E -->|"..."| I["<b>可扩展</b>"]
+
+    F --> F1["副本入库 · 原地替换"]
+    G --> G1["对话框 · 引用模式"]
+    H --> H1["浮层/对话框 · 素材模式"]
+
+    style A fill:#EAF2FF,stroke:#0052D9,stroke-width:2px,color:#0052D9
+    style B fill:#EAF2FF,stroke:#0052D9,stroke-width:2px,color:#0052D9
+    style C fill:#EAF2FF,stroke:#0052D9,stroke-width:2px,color:#0052D9
+    style D fill:#FFFBE6,stroke:#FFD666,stroke-width:2px,color:#333
+    style E fill:#0052D9,stroke:#0052D9,stroke-width:2px,color:#fff
+    style F fill:#EAF2FF,stroke:#0052D9,stroke-width:1px,color:#0052D9
+    style G fill:#FFFBE6,stroke:#FFD666,stroke-width:1px,color:#333
+    style H fill:#F0F9EB,stroke:#52C41A,stroke-width:1px,color:#333
+    style I fill:#f5f5f5,stroke:#ccc,stroke-width:1px,color:#999
+    style F1 fill:#EAF2FF,stroke:#0052D9,stroke-width:1px,color:#0052D9
+    style G1 fill:#FFFBE6,stroke:#FFD666,stroke-width:1px,color:#333
+    style H1 fill:#F0F9EB,stroke:#52C41A,stroke-width:1px,color:#333
+</div>
+</div>
+
+<ul>
+<li>用户感知<strong>只有一个入口</strong>：选中 + 输入框</li>
+<li>不预先分功能菜单——"AI 改写按钮""AI 润色按钮""AI 翻译按钮"这类 UI 全部砍掉</li>
+<li>AI 现场判断意图，自动分流到对应通道</li>
+<li>通道共用副本管理 + 上下文引擎</li>
+</ul>
+
+<hr>
+
+<h2><span class="section-num">三、</span>统一交互模型</h2>
+
+<h3>① 选中</h3>
+
+<p>复用抽取层 6 类格式的识别能力。能选的对象：</p>
+<ul>
+<li>字符 / 词 / 句 / 段</li>
+<li>图片 / 表格单元格 / 行 / 列</li>
+<li>楼层 / 字幕条 / 视频时间区间</li>
+<li>整页 HTML / 整篇文档</li>
+</ul>
+<p>颗粒度从字符到产物全覆盖。<strong>选中即抽取</strong>，不另起炉灶。</p>
+
+<h3>② 输入框</h3>
+
+<p>选中完成后自动出现，悬浮在选中物附近（参考 Chrome Selection / macOS 划词菜单形态）。</p>
+
+<p><strong>输入框结构</strong>：</p>
+<ul>
+<li>中央：自然语言输入区</li>
+<li>右上：快捷意图按钮（润色 / 改写 / 翻译 / 总结 / 生图，高频操作可点击代替输入）</li>
+<li>左下：当前选中物的 mini 预览</li>
+<li>移动端：底部弹起统一输入条</li>
+</ul>
+
+<h3>③ AI 意图分流引擎</h3>
+
+<p>用户输入一段话或点击快捷按钮后，引擎判断走哪条执行通道。</p>
+
+<table>
+<tr><th>用户表达</th><th>意图</th><th>通道</th></tr>
+<tr><td><code>改成 X</code> / <code>替换为 X</code> / <code>删掉</code></td><td>修改网页内容</td><td>副本通道</td></tr>
+<tr><td><code>润色</code> / <code>精简</code> / <code>翻译</code> / <code>总结</code> / <code>解释一下</code></td><td>拿这段内容做对话</td><td>对话通道</td></tr>
+<tr><td><code>生成一张图</code> / <code>画一个 X</code> / <code>配个图</code></td><td>生图</td><td>生图通道</td></tr>
+<tr><td>不明确（如<code>这是啥</code>）</td><td>兜底做对话</td><td>对话通道</td></tr>
+</table>
+
+<p>引擎本身是 AI 模型，规则为冷启动样本。后续通过用户反馈聚合优化——<strong>用户对分流结果不满意 → 一键切换通道</strong>，反馈成为引擎自学的输入。</p>
+
+<h3>④ 通道执行</h3>
+
+<h4>副本通道</h4>
+<p><strong>触发</strong>：用户意图是"修改网页内容"。</p>
+<ul>
+<li>系统自动建副本（用户无感知，不需要"另存"）</li>
+<li>AI 按用户意图改副本（HTML 局部 / 表格单元格 / 段落 / 图片像素）</li>
+<li>副本原地替换原版展示</li>
+<li>用户心智只有"原版 + 我改的"两态，fork / commit / version 隐形</li>
+<li>副本入库：同源页面下次打开，提示"你改过的版本 N"</li>
+</ul>
+
+<h4>对话通道</h4>
+<p><strong>触发</strong>：用户意图是"想用这段内容做 AI 对话"。</p>
+<ul>
+<li>选中物作为<strong>引用</strong>喂给 QB 通用助手对话框</li>
+<li>用户输入作为本轮 prompt</li>
+<li>助手输出在对话框展示，不改原网页</li>
+<li>副本通道和对话通道是平行关系——这段不是要改，是要用</li>
+</ul>
+
+<h4>生图通道</h4>
+<p><strong>触发</strong>：用户意图是"生成图片"。</p>
+<ul>
+<li>选中物作为参考（文字 → 描述，图片 → 风格 / 内容参考）</li>
+<li>调用通用助手生图能力</li>
+<li>生成结果在浮层 / 对话框展示</li>
+<li>用户可拖回网页 → 转走副本通道（替换 / 插入）</li>
+</ul>
+
+<h4>通道扩展接口</h4>
+<p>所有通道遵循统一接口：接收「选中物 + 用户意图 + 上下文」→ 输出「产物 + 落地建议」。后续接入翻译通道、跨 Tab 合并通道、外部回写通道（云盘 / 笔记软件）等。</p>
+
+<hr>
+
+<h2><span class="section-num">四、</span>按内容类型展开</h2>
+
+<blockquote>维度声明：按<strong>客观内容类型</strong>分（被选中的对象是什么）。动机由 AI 意图分流引擎判断，不前置写死。</blockquote>
+
+<h3>4.1 文字（一段文字 / 一句话 / 一个词）</h3>
+<p><strong>选中</strong>：鼠标拖选连续文本 → 输入框悬浮在选中文字下方</p>
+<table>
+<tr><th>用户说</th><th>通道</th></tr>
+<tr><td><code>改成 X</code> / <code>替换为 X</code></td><td>副本通道（HTML 局部替换）</td></tr>
+<tr><td><code>润色</code> / <code>精简</code> / <code>扩写</code></td><td>对话通道（结果可拖回）</td></tr>
+<tr><td><code>翻译</code></td><td>对话通道</td></tr>
+<tr><td><code>总结</code> / <code>解释</code></td><td>对话通道</td></tr>
+<tr><td><code>删掉</code></td><td>副本通道</td></tr>
+<tr><td><code>配张图</code></td><td>生图通道</td></tr>
+</table>
+<p><strong>副本承接</strong>：文字改动直接落到 HTML 副本，selector + 偏移量记录原版定位。</p>
+
+<h3>4.2 图片（网页里的一张图）</h3>
+<p><strong>选中</strong>：单击图片 → 输入框悬浮在图片右上 / 右下</p>
+<table>
+<tr><th>用户说</th><th>通道</th></tr>
+<tr><td><code>换成 X 风格</code> / <code>改成动漫</code></td><td>生图通道（结果落副本）</td></tr>
+<tr><td><code>去水印</code> / <code>裁掉左边</code> / <code>加文字</code></td><td>副本通道（图像编辑）</td></tr>
+<tr><td><code>这图是啥</code> / <code>描述一下</code></td><td>对话通道</td></tr>
+<tr><td><code>找张类似的</code></td><td>生图通道</td></tr>
+<tr><td><code>删掉</code></td><td>副本通道</td></tr>
+</table>
+<p><strong>副本承接</strong>：以新的 image blob 替换 DOM 中的 src，原图保留 backref 可回退。</p>
+
+<h3>4.3 段落 / 区块（一段落 / 一个卡片 / 一个 div）</h3>
+<p><strong>选中</strong>：框选多段 / 单击区块边缘 → 输入框悬浮在区块下方</p>
+<table>
+<tr><th>用户说</th><th>通道</th></tr>
+<tr><td><code>整段改成 X</code> / <code>重写</code> / <code>换风格</code></td><td>副本通道</td></tr>
+<tr><td><code>总结</code> / <code>提炼要点</code></td><td>对话通道</td></tr>
+<tr><td><code>拆成几条</code> / <code>改成表格</code></td><td>副本通道（结构变换）</td></tr>
+<tr><td><code>删掉</code></td><td>副本通道</td></tr>
+</table>
+
+<h3>4.4 表格 / 字段（一个单元格 / 一行 / 一列）</h3>
+<p><strong>选中</strong>：单击单元格 / 拖选行列 → 输入框悬浮</p>
+<table>
+<tr><th>用户说</th><th>通道</th></tr>
+<tr><td><code>改单位</code> / <code>改格式</code> / <code>替换值</code></td><td>副本通道</td></tr>
+<tr><td><code>新增一列 X</code></td><td>副本通道（调抽取层补值）</td></tr>
+<tr><td><code>删这行</code> / <code>删这列</code></td><td>副本通道</td></tr>
+<tr><td><code>转成图表</code></td><td>副本通道（结构变换）</td></tr>
+<tr><td><code>解释这数据</code></td><td>对话通道</td></tr>
+</table>
+
+<h3>4.5 视频片段 / 字幕（一段时间区间 / 一句字幕）</h3>
+<p><strong>选中</strong>：字幕区域选词 / 时间轴拖选区间 → 输入框悬浮</p>
+<table>
+<tr><th>用户说</th><th>通道</th></tr>
+<tr><td><code>字幕错了，改成 X</code></td><td>副本通道</td></tr>
+<tr><td><code>翻译这段</code></td><td>对话通道</td></tr>
+<tr><td><code>删这段</code></td><td>副本通道（片段剪辑）</td></tr>
+<tr><td><code>总结这段讲了啥</code></td><td>对话通道</td></tr>
+</table>
+
+<h3>4.6 整页 / 整份产物（整个 HTML / 整篇文章 / 整个 PDF）</h3>
+<p><strong>选中</strong>：顶部工具栏"对整页操作"按钮 / 全选 + 切到"整页"模式 → 输入框出现在顶部固定位</p>
+<table>
+<tr><th>用户说</th><th>通道</th></tr>
+<tr><td><code>改成中文</code> / <code>换主题色</code> / <code>改成深色模式</code></td><td>副本通道</td></tr>
+<tr><td><code>总结全文</code> / <code>做思维导图</code></td><td>对话通道</td></tr>
+<tr><td><code>导出为 PDF / Markdown</code></td><td>副本通道 + 导出</td></tr>
+<tr><td><code>给个评分 / 提改进建议</code></td><td>对话通道</td></tr>
+</table>
+
+<hr>
+
+<h2><span class="section-num">五、</span>一期落地</h2>
+
+<h3>一期范围</h3>
+<table>
+<tr><th>项</th><th>一期</th><th>二期</th></tr>
+<tr><td>选中内容类型</td><td>文字、图片、整页 HTML</td><td>段落、表格、视频片段</td></tr>
+<tr><td>通道</td><td>副本通道、对话通道</td><td>生图通道、跨 Tab 合并、外部回写</td></tr>
+<tr><td>AI 意图分流</td><td>规则冷启动 + 简单 AI 判定</td><td>用户反馈聚合学习</td></tr>
+<tr><td>副本管理</td><td>本地存储、单原版多副本</td><td>云同步、跨设备接力</td></tr>
+<tr><td>输入框形态</td><td>悬浮（选中物附近）</td><td>移动端底部弹起</td></tr>
+</table>
+
+<h3>一期闭环</h3>
+
+<div class="mermaid-wrap">
+<div class="mermaid">
+flowchart TD
+    A["<b>任意 HTML 页面</b>"] --> B["选中一段文字 / 一张图 / 整页"]
+    B --> C["<b>输入框悬浮出现</b>"]
+    C --> D{"用户说"}
+    D -->|"改成 X / 删掉"| E["<b>副本通道</b>"]
+    D -->|"润色 / 总结"| F["<b>对话通道</b>"]
+
+    E --> E1["HTML 副本本地生成"]
+    E1 --> E2["原地替换展示"]
+    E2 --> E3["副本入库"]
+
+    F --> F1["通用助手对话框<br/>引用选中内容"]
+    F1 --> F2["对话结果可拖回"]
+    F2 --> F3["走副本通道"]
+    F3 --> F4["用户继续追问 / 关闭"]
+
+    style A fill:#EAF2FF,stroke:#0052D9,stroke-width:2px,color:#0052D9
+    style B fill:#EAF2FF,stroke:#0052D9,stroke-width:1px,color:#0052D9
+    style C fill:#FFFBE6,stroke:#FFD666,stroke-width:2px,color:#333
+    style D fill:#0052D9,stroke:#0052D9,stroke-width:2px,color:#fff
+    style E fill:#EAF2FF,stroke:#0052D9,stroke-width:2px,color:#0052D9
+    style F fill:#FFFBE6,stroke:#FFD666,stroke-width:2px,color:#333
+    style E1 fill:#EAF2FF,stroke:#0052D9,stroke-width:1px,color:#0052D9
+    style E2 fill:#EAF2FF,stroke:#0052D9,stroke-width:1px,color:#0052D9
+    style E3 fill:#EAF2FF,stroke:#0052D9,stroke-width:1px,color:#0052D9
+    style F1 fill:#FFFBE6,stroke:#FFD666,stroke-width:1px,color:#333
+    style F2 fill:#FFFBE6,stroke:#FFD666,stroke-width:1px,color:#333
+    style F3 fill:#FFFBE6,stroke:#FFD666,stroke-width:1px,color:#333
+    style F4 fill:#f5f5f5,stroke:#ccc,stroke-width:1px,color:#999
+</div>
+</div>
+
+<h3>一期成功标准</h3>
+<ul>
+<li>用户在 HTML 上选中文字 → 输入"改成 X" → 1 秒内看到副本生效</li>
+<li>用户选中文字 → 输入"润色" → 通用助手对话框展开，选中内容作为引用</li>
+<li>副本数量 / 用户次数 > 0.3（每 3 次操作至少 1 次产生副本）</li>
+</ul>
+
+<hr>
+
+<h2><span class="section-num">六、</span>底层共用规则</h2>
+
+<h3>副本心智</h3>
+<ul>
+<li>用户只看到 "原版 + 我改的" 两态</li>
+<li>fork / commit / version 隐形</li>
+<li>一键自动建副本</li>
+</ul>
+
+<h3>响应速度</h3>
+<table>
+<tr><th>动作</th><th>阈值</th></tr>
+<tr><td>选中到输入框出现</td><td>&lt; 200ms</td></tr>
+<tr><td>输入框响应（点击 / 快捷按钮）</td><td>&lt; 100ms</td></tr>
+<tr><td>意图分流（AI 判断走哪条通道）</td><td>&lt; 500ms</td></tr>
+<tr><td>副本通道执行</td><td>本地 &lt; 1s，AI 改写 &lt; 3s</td></tr>
+<tr><td>对话通道首 token</td><td>&lt; 2s</td></tr>
+</table>
+
+<h3>失败处理</h3>
+<ul>
+<li>永远保留原版快照</li>
+<li>AI 改错一键回退</li>
+<li>通道判断错可一键切换通道（"我要走副本而不是对话"）</li>
+</ul>
+
+<h3>隐私</h3>
+<ul>
+<li>副本本地存储为主</li>
+<li>AI 分流引擎仅看必要上下文，不发全文</li>
+<li>私密页面副本永不上云</li>
+</ul>
+
+<hr>
+
+<h2><span class="section-num">七、</span>依赖什么基建</h2>
+<table>
+<tr><th>能力</th><th>现状</th><th>一期需求</th></tr>
+<tr><td>抽取层（识别选中物）</td><td>已有</td><td>接通选中事件 → 抽取结构化产物</td></tr>
+<tr><td>AI 通用助手（对话）</td><td>已有</td><td>提供"引用 + prompt"调用接口</td></tr>
+<tr><td>AI 意图分流引擎</td><td>新建</td><td>规则冷启动 + 模型微调</td></tr>
+<tr><td>副本存储引擎</td><td>新建</td><td>本地优先，原版 / 我改的两态</td></tr>
+<tr><td>输入框 UI 组件</td><td>新建</td><td>悬浮 + 移动端底部</td></tr>
+<tr><td>上下文引擎</td><td>部分</td><td>给意图分流和 AI 通道喂用户偏好</td></tr>
+</table>
+
+<hr>
+
+<h2><span class="section-num">八、</span>和抽取的关系</h2>
+
+<p>抽取做"进来"，编辑做"出去"：</p>
+<ul>
+<li>抽取：浏览器看懂世界 → 6 类格式（正文 / 字段 / 楼层 / 文档 / 图片 / 音视频）</li>
+<li>编辑：浏览器让用户改世界 → 1 个入口（选中 + 输入框）+ N 条通道</li>
+</ul>
+
+<p><strong>接口约定</strong>：</p>
+<ul>
+<li>抽取产物 = 编辑的"被选中物"输入</li>
+<li>编辑反馈 = 抽取改进库的输入源（聚合判断共性，编辑层不前置打标）</li>
+</ul>
+
+<hr>
+
+<h2><span class="section-num">九、</span>主要风险</h2>
+<table>
+<tr><th>风险</th><th>应对</th></tr>
+<tr><td>意图分流判错率高，用户感到 AI 蠢</td><td>一期保留快捷按钮兜底；提供一键切换通道</td></tr>
+<tr><td>副本太多用户找不到</td><td>"我改的" 入口固定可见；按时间 + 站点聚合</td></tr>
+<tr><td>AI 改写幻觉破坏原文</td><td>永远保留原版；改写前强制 diff 预览</td></tr>
+<tr><td>输入框遮挡内容</td><td>悬浮位置智能避让 + 用户可拖动</td></tr>
+<tr><td>跨格式改动失败（如文字改成表格失败）</td><td>失败明示 + 一键回退 + 兜底走对话通道</td></tr>
+<tr><td>通用助手对话和副本通道用户分不清</td><td>视觉强分（副本走原网页 / 对话走右侧栏）</td></tr>
+</table>
+
+<hr>
+
+<h2><span class="section-num">十、</span>待评审决策点</h2>
+<table>
+<tr><th>#</th><th>待决策</th><th>倾向</th></tr>
+<tr><td>1</td><td>输入框默认形态</td><td>悬浮在选中物附近（Chrome 风）</td></tr>
+<tr><td>2</td><td>一期通道是否包含生图</td><td>不包含，二期</td></tr>
+<tr><td>3</td><td>副本一期是否做云同步</td><td>不做，纯本地</td></tr>
+<tr><td>4</td><td>快捷意图按钮是否常驻输入框</td><td>是（润色 / 改写 / 翻译 / 总结 4 个最常见）</td></tr>
+<tr><td>5</td><td>整页操作入口（4.6）一期是否做</td><td>做，仅"导出 / 总结全文"两条路径</td></tr>
+</table>
+
+<hr>
+<p style="text-align:center;color:var(--qb-text-2);font-size:13px;margin-top:40px;">QB 浏览器 · 二次编辑专项 · v3 · 2026-05-13</p>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'base',
+    themeVariables: {
+      primaryColor: '#EAF2FF',
+      primaryTextColor: '#0052D9',
+      primaryBorderColor: '#0052D9',
+      lineColor: '#0052D9',
+      secondaryColor: '#FFFBE6',
+      tertiaryColor: '#F0F9EB',
+      background: '#fff',
+      mainBkg: '#EAF2FF',
+      nodeBorder: '#0052D9',
+      clusterBkg: '#EAF2FF',
+      titleColor: '#0052D9',
+      edgeLabelBackground: '#fff',
+      fontFamily: '-apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif',
+    },
+    flowchart: {
+      curve: 'basis',
+      padding: 20,
+    }
+  });
+</script>
+</body>
+</html>
